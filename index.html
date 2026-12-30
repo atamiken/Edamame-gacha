@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ペンギンガチャ（仮）｜えだまめちゃんコレクション</title>
+  <meta name="description" content="えだまめちゃんの多彩なシチュエーションを集めるソシャゲ風10連ガチャパロディゲーム「ペンギンガチャ（仮）」。10枠目はR以上確定！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Outfit:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Ambient snow & crystal burst canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Top Utility Bar -->
+  <header class="top-bar" id="top-bar">
+    <div class="top-brand">
+      <button type="button" class="brand-link" id="btn-home-logo" aria-label="タイトルへ">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span class="brand-name">ペンギンガチャ（仮）</span>
+      </button>
+    </div>
+
+    <div class="top-controls">
+      <div class="session-pill hidden" id="header-session-pill" aria-live="polite">
+        <span class="pill-item">累計 <strong id="hdr-total-pulls">0</strong>連</span>
+        <span class="pill-sep" aria-hidden="true">|</span>
+        <span class="pill-item">図鑑 <strong id="hdr-unique-count">0</strong>/<span id="hdr-catalog-total">10</span></span>
+      </div>
+
+      <button type="button" class="icon-btn" id="btn-open-rates" title="提供割合を確認">
+        <span class="icon-btn-label">提供割合</span>
+      </button>
+
+      <button type="button" class="icon-btn" id="btn-open-collection" title="図鑑と累計履歴">
+        <span class="icon-btn-label">図鑑・累計</span>
+      </button>
+
+      <button type="button" class="icon-btn sound-btn" id="btn-toggle-sound" aria-pressed="true" title="効果音 ON/OFF">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+        <span id="sound-label">SE ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <section class="screen screen-title active" id="screen-title" aria-label="タイトル画面">
+      <div class="title-layout">
+        <div class="title-hero-copy">
+          <p class="title-eyebrow">EDAMAME-CHAN SITUATION COLLECTION</p>
+          <h1 class="game-title">ペンギンガチャ<span class="title-tentative">（仮）</span></h1>
+          <p class="title-lead">
+            すべて同一個体・<strong>えだまめちゃん</strong>！<br />
+            多彩なシチュエーションを引き当てる、ソシャゲ風10連ガチャパロディ。
+          </p>
+
+          <div class="rate-highlights" aria-label="排出率ハイライト">
+            <div class="rate-chip rate-chip-sr">
+              <span class="rate-tier">SR</span>
+              <span class="rate-val">1%</span>
+            </div>
+            <div class="rate-chip rate-chip-r">
+              <span class="rate-tier">R</span>
+              <span class="rate-val">5%</span>
+            </div>
+            <div class="rate-chip rate-chip-n">
+              <span class="rate-tier">N</span>
+              <span class="rate-val">94%</span>
+            </div>
+            <div class="rate-chip rate-chip-guarantee">
+              <span class="rate-tier">10枠目</span>
+              <span class="rate-val">R以上確定</span>
+            </div>
+          </div>
+
+          <div class="title-cta-group">
+            <button type="button" class="btn-gacha-primary" id="btn-start-gacha">
+              <span class="btn-gacha-sub">10枠目 R以上確定！</span>
+              <span class="btn-gacha-main">10連ガチャを引く</span>
+            </button>
+            <div class="title-sub-actions">
+              <button type="button" class="btn-secondary" id="btn-title-rates">提供割合を見る</button>
+              <button type="button" class="btn-secondary" id="btn-title-collection">ラインナップ確認（全<span id="title-card-count">10</span>種）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-showcase" aria-label="ピックアップカード">
+          <div class="showcase-halo" aria-hidden="true"></div>
+          <div class="showcase-fan" id="title-card-fan">
+            <!-- Populated dynamically from PENGUIN_CARDS -->
+          </div>
+          <p class="showcase-caption">※カードをタップすると詳細を確認できます</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SUMMON CUTSCENE SCREEN ==================== -->
+    <section class="screen screen-summon" id="screen-summon" aria-label="ガチャ演出画面">
+      <div class="summon-stage" id="summon-stage" data-tier="N">
+        <button type="button" class="btn-skip" id="btn-skip-summon">SKIP ▶▶</button>
+
+        <div class="summon-aura-ring ring-outer" aria-hidden="true"></div>
+        <div class="summon-aura-ring ring-inner" aria-hidden="true"></div>
+        <div class="summon-light-pillar" aria-hidden="true"></div>
+
+        <div class="summon-core-wrap" id="summon-core-wrap">
+          <div class="summon-crystal" id="summon-crystal">
+            <div class="crystal-facet crystal-top"></div>
+            <div class="crystal-facet crystal-mid"></div>
+            <div class="crystal-facet crystal-bot"></div>
+            <div class="crystal-emblem">❄</div>
+          </div>
+        </div>
+
+        <div class="summon-status-banner" id="summon-status-banner">
+          <p class="summon-kicker" id="summon-kicker">PENGUIN SUMMON</p>
+          <p class="summon-message" id="summon-message">えだまめちゃんを呼び出しています…</p>
+        </div>
+
+        <div class="summon-flash-layer" id="summon-flash-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 10-PULL RESULTS SCREEN ==================== -->
+    <section class="screen screen-results" id="screen-results" aria-label="10連ガチャ結果画面">
+      <div class="results-header">
+        <div>
+          <p class="results-batch-tag" id="results-batch-tag">第1回 10連ガチャ結果</p>
+          <h2 class="results-heading" id="results-heading">召喚結果</h2>
+        </div>
+
+        <div class="results-header-actions">
+          <button type="button" class="btn-skip-inline hidden" id="btn-reveal-all">すべてめくる ▶▶</button>
+          <div class="batch-badges" id="batch-badges"></div>
+        </div>
+      </div>
+
+      <!-- 10-Card Grid -->
+      <div class="cards-grid" id="results-grid" aria-live="polite">
+        <!-- 10 flip cards rendered here -->
+      </div>
+
+      <!-- Continue Prompt Panel (shown after reveal completes) -->
+      <div class="continue-panel" id="continue-panel">
+        <div class="continue-prompt-row">
+          <div class="continue-copy">
+            <h3 class="continue-title">続けてもう10連引きますか？</h3>
+            <p class="continue-desc" id="continue-desc">累計結果はゲームを終了するまで保持されます。</p>
+          </div>
+          <div class="continue-buttons">
+            <button type="button" class="btn-gacha-primary btn-gacha-compact" id="btn-pull-again">
+              <span class="btn-gacha-sub">10枠目 R以上確定</span>
+              <span class="btn-gacha-main">もう10連引く！</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-results-collection">図鑑・累計を見る</button>
+            <button type="button" class="btn-danger-outline" id="btn-end-game">ゲームを終了する</button>
+          </div>
+        </div>
+
+        <!-- Cumulative Stats Strip -->
+        <div class="cumulative-strip" id="cumulative-strip" aria-label="累計ガチャ成績">
+          <div class="stat-box">
+            <span class="stat-label">累計回数</span>
+            <strong class="stat-value"><span id="stat-total-pulls">0</span><small>連</small></strong>
+            <span class="stat-sub" id="stat-total-batches">0回（10連）</span>
+          </div>
+          <div class="stat-box stat-box-sr">
+            <span class="stat-label">SR 排出</span>
+            <strong class="stat-value" id="stat-sr-count">0</strong>
+            <span class="stat-sub" id="stat-sr-rate">0.0%</span>
+          </div>
+          <div class="stat-box stat-box-r">
+            <span class="stat-label">R 排出</span>
+            <strong class="stat-value" id="stat-r-count">0</strong>
+            <span class="stat-sub" id="stat-r-rate">0.0%</span>
+          </div>
+          <div class="stat-box stat-box-n">
+            <span class="stat-label">N 排出</span>
+            <strong class="stat-value" id="stat-n-count">0</strong>
+            <span class="stat-sub" id="stat-n-rate">0.0%</span>
+          </div>
+          <div class="stat-box stat-box-comp">
+            <span class="stat-label">図鑑コンプ</span>
+            <strong class="stat-value"><span id="stat-unique">0</span><small>/<span id="stat-catalog">10</span></small></strong>
+            <span class="stat-sub" id="stat-comp-pct">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINAL SUMMARY SCREEN (GAME END) ==================== -->
+    <section class="screen screen-summary" id="screen-summary" aria-label="最終結果レポート">
+      <div class="summary-card">
+        <p class="summary-eyebrow">SESSION COMPLETE REPORT</p>
+        <h2 class="summary-title">本日のペンギンガチャ結果</h2>
+
+        <div class="summary-rank-banner" id="summary-rank-banner">
+          <span class="rank-caption">あなたのガチャ称号</span>
+          <strong class="rank-title" id="summary-rank-title">氷原の探検家</strong>
+          <p class="rank-comment" id="summary-rank-comment"></p>
+        </div>
+
+        <div class="summary-metrics" id="summary-metrics">
+          <div class="summary-metric">
+            <span class="metric-label">総ガチャ回数</span>
+            <strong class="metric-num" id="sum-total-pulls">0連</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-label">獲得種類数</span>
+            <strong class="metric-num" id="sum-unique-kinds">0 / 10種</strong>
+          </div>
+          <div class="summary-metric metric-sr">
+            <span class="metric-label">SR 獲得数</span>
+            <strong class="metric-num" id="sum-sr">0枚</strong>
+          </div>
+          <div class="summary-metric metric-r">
+            <span class="metric-label">R 獲得数</span>
+            <strong class="metric-num" id="sum-r">0枚</strong>
+          </div>
+          <div class="summary-metric metric-n">
+            <span class="metric-label">N 獲得数</span>
+            <strong class="metric-num" id="sum-n">0枚</strong>
+          </div>
+        </div>
+
+        <div class="summary-collection-wrap">
+          <h3 class="summary-subhead">今回獲得したえだまめちゃん一覧</h3>
+          <div class="summary-cards-grid" id="summary-cards-grid"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-gacha-primary btn-gacha-compact" id="btn-reset-to-title">
+            <span class="btn-gacha-sub">累計をリセットして最初から</span>
+            <span class="btn-gacha-main">タイトルへ戻る</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-resume-from-summary">終了を取り消してもう10連引く</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SR SPOTLIGHT CUT-IN OVERLAY ==================== -->
+  <div class="sr-spotlight hidden" id="sr-spotlight" role="dialog" aria-modal="true" aria-label="SR排出演出">
+    <div class="sr-spotlight-backdrop"></div>
+    <div class="sr-spotlight-rays" aria-hidden="true"></div>
+    <div class="sr-spotlight-content">
+      <p class="sr-spotlight-kicker">★ SUPER RARE GET!! ★</p>
+      <div class="sr-spotlight-card-wrap" id="sr-spotlight-card-wrap">
+        <img id="sr-spotlight-img" src="" alt="SRカード" />
+      </div>
+      <h3 class="sr-spotlight-name" id="sr-spotlight-name"></h3>
+      <p class="sr-spotlight-sub" id="sr-spotlight-sub"></p>
+      <button type="button" class="btn-gacha-primary btn-gacha-compact" id="btn-close-sr-spotlight">
+        <span class="btn-gacha-main">結果画面へ進む</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CARD DETAIL INSPECTOR ==================== -->
+  <div class="modal-overlay hidden" id="modal-card-detail" role="dialog" aria-modal="true" aria-labelledby="detail-card-name">
+    <div class="modal-panel modal-detail">
+      <button type="button" class="modal-close" data-close-modal="modal-card-detail" aria-label="閉じる">✕</button>
+      <div class="detail-layout">
+        <div class="detail-visual-col">
+          <div class="detail-card-frame" id="detail-card-frame">
+            <img id="detail-card-img" src="" alt="" />
+          </div>
+          <div class="detail-view-switch">
+            <button type="button" class="seg-btn active" id="btn-view-card">カード表示</button>
+            <button type="button" class="seg-btn" id="btn-view-cutout">透過切り抜き素材</button>
+          </div>
+        </div>
+        <div class="detail-info-col">
+          <div class="detail-meta-row">
+            <span class="rarity-pill" id="detail-rarity-pill">SR</span>
+            <span class="detail-id" id="detail-card-id">No.010</span>
+            <span class="detail-owned" id="detail-owned-count">累計所持: 0枚</span>
+          </div>
+          <p class="detail-tag" id="detail-card-tag"></p>
+          <h3 class="detail-name" id="detail-card-name"></h3>
+          <p class="detail-subtitle" id="detail-card-subtitle"></p>
+          <p class="detail-flavor" id="detail-card-flavor"></p>
+          <div class="detail-footnote">
+            <span>元写真: <code id="detail-source-file"></code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DROP RATES (提供割合) ==================== -->
+  <div class="modal-overlay hidden" id="modal-rates" role="dialog" aria-modal="true" aria-labelledby="rates-modal-title">
+    <div class="modal-panel modal-rates">
+      <button type="button" class="modal-close" data-close-modal="modal-rates" aria-label="閉じる">✕</button>
+      <h3 class="modal-title" id="rates-modal-title">提供割合</h3>
+      <p class="modal-lead">10連ガチャでは、1〜9枠目は通常確率、10枠目はR以上確定で抽選されます。</p>
+
+      <div class="rates-table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th>レアリティ</th>
+              <th>対象枚数</th>
+              <th>1〜9枠目</th>
+              <th>10枠目（確定枠）</th>
+            </tr>
+          </thead>
+          <tbody id="rates-summary-tbody"></tbody>
+        </table>
+      </div>
+
+      <h4 class="modal-subhead">個別カード排出率一覧</h4>
+      <div class="rates-cards-list" id="rates-cards-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COLLECTION & HISTORY (図鑑・累計) ==================== -->
+  <div class="modal-overlay hidden" id="modal-collection" role="dialog" aria-modal="true" aria-labelledby="collection-modal-title">
+    <div class="modal-panel modal-collection">
+      <button type="button" class="modal-close" data-close-modal="modal-collection" aria-label="閉じる">✕</button>
+      <div class="collection-header-row">
+        <div>
+          <h3 class="modal-title" id="collection-modal-title">えだまめちゃん図鑑・累計記録</h3>
+          <p class="modal-lead" id="collection-progress-text">獲得状況: 0 / 10種（0%）</p>
+        </div>
+        <div class="collection-mode-tabs" role="tablist">
+          <button type="button" class="seg-btn active" id="tab-mode-dex" role="tab" aria-selected="true">図鑑一覧</button>
+          <button type="button" class="seg-btn" id="tab-mode-history" role="tab" aria-selected="false">排出履歴</button>
+        </div>
+      </div>
+
+      <!-- Dex View -->
+      <div id="collection-dex-view">
+        <div class="collection-filters">
+          <div class="filter-group" id="filter-rarity-group">
+            <button type="button" class="filter-chip active" data-rarity="ALL">すべて</button>
+            <button type="button" class="filter-chip" data-rarity="SR">SR</button>
+            <button type="button" class="filter-chip" data-rarity="R">R</button>
+            <button type="button" class="filter-chip" data-rarity="N">N</button>
+          </div>
+          <div class="filter-group" id="filter-owned-group">
+            <button type="button" class="filter-chip active" data-owned="ALL">全表示</button>
+            <button type="button" class="filter-chip" data-owned="OWNED">獲得済み</button>
+            <button type="button" class="filter-chip" data-owned="MISSING">未獲得</button>
+          </div>
+        </div>
+
+        <div class="dex-grid" id="dex-grid"></div>
+      </div>
+
+      <!-- History View -->
+      <div id="collection-history-view" class="hidden">
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/cards.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
