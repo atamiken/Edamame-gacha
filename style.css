@@ -850,7 +850,8 @@ body::before {
   box-shadow: 0 0 24px rgba(255, 186, 66, 0.62), var(--shadow-card);
 }
 
-.gacha-slot[data-rarity="SSR"] .flip-back {
+.gacha-slot[data-rarity="SSR"] .flip-back,
+.gacha-slot[data-rarity="SECRET"] .flip-back {
   box-shadow: 0 0 28px rgba(255, 130, 214, 0.80), 0 0 46px rgba(102, 245, 224, 0.58);
   animation: ssrBackPulse 1s ease-in-out infinite alternate;
 }
@@ -873,12 +874,14 @@ body::before {
   pointer-events: none;
 }
 
-/* Rainbow holographic sweep on SSR cards */
-.gacha-slot[data-rarity="SSR"] .flip-front {
+/* Rainbow holographic sweep on SSR and SECRET cards */
+.gacha-slot[data-rarity="SSR"] .flip-front,
+.gacha-slot[data-rarity="SECRET"] .flip-front {
   box-shadow: 0 0 28px rgba(255, 146, 220, 0.72), 0 0 46px rgba(255, 224, 122, 0.48);
 }
 
-.gacha-slot[data-rarity="SSR"] .flip-front::after {
+.gacha-slot[data-rarity="SSR"] .flip-front::after,
+.gacha-slot[data-rarity="SECRET"] .flip-front::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1274,7 +1277,8 @@ body::before {
   font-weight: 900;
 }
 
-.rarity-pill[data-rarity="SSR"] { background: linear-gradient(135deg, #ff7fd0, #ffe166, #6ef7dc); color: #190a2b; }
+.rarity-pill[data-rarity="SECRET"] { background: linear-gradient(135deg, #ff74cc, #ffe566, #5cf7dc, #7fb2ff); color: #160829; }
+.rarity-pill[data-rarity="SSR"]    { background: linear-gradient(135deg, #ff7fd0, #ffe166, #6ef7dc); color: #190a2b; }
 .rarity-pill[data-rarity="SR"]  { background: linear-gradient(135deg, #ffe27a, #e67c14); color: #261000; }
 .rarity-pill[data-rarity="R"]   { background: linear-gradient(135deg, #6ee7f5, #1e7f9c); color: #ffffff; }
 

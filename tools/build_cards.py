@@ -85,9 +85,10 @@ def make_penguin_shadow_and_glow(cutout: Image.Image, rarity: str):
         "R": (175, 242, 255, 0),
         "SR": (255, 206, 112, 0),
         "SSR": (255, 238, 175, 0),
+        "SECRET": (255, 224, 245, 0),
     }
-    glow_strength = {"R": 0.30, "SR": 0.62, "SSR": 0.82}.get(rarity, 0.3)
-    glow_radius = {"R": 12, "SR": 22, "SSR": 30}.get(rarity, 12)
+    glow_strength = {"R": 0.30, "SR": 0.62, "SSR": 0.82, "SECRET": 0.85}.get(rarity, 0.3)
+    glow_radius = {"R": 12, "SR": 22, "SSR": 30, "SECRET": 30}.get(rarity, 12)
     glow = Image.new("RGBA", cutout.size, glow_colors.get(rarity, (175, 242, 255, 0)))
     glow.putalpha(alpha.point(lambda a: int(a * glow_strength)))
     glow = glow.filter(ImageFilter.GaussianBlur(radius=glow_radius))
@@ -98,10 +99,12 @@ def make_penguin_shadow_and_glow(cutout: Image.Image, rarity: str):
 def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
     rarity = card["rarity"].upper()
     rkey = rarity.lower()
+    visual_key = "ssr" if rarity == "SECRET" else rkey
     card_id = card["id"]
+    display_id = card.get("display_id", f"No.{card_id}")
 
-    # 1. Background (Humboldt rocky cactus beach: R=day, SR=sunrise, SSR=rainbow)
-    bg_path = PARTS_DIR / f"bg_{rkey}.jpg"
+    # 1. Background (Humboldt rocky cactus beach: R=day, SR=sunrise, SSR/SECRET=rainbow)
+    bg_path = PARTS_DIR / f"bg_{visual_key}.jpg"
     canvas = cover_resize(Image.open(bg_path).convert("RGBA"), CARD_W, CARD_H)
 
     # 2. Penguin cutout
@@ -138,17 +141,17 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
     canvas.alpha_composite(cutout, (px, py))
 
     # 3. Frame overlay
-    frame_path = PARTS_DIR / f"frame_{rkey}.png"
+    frame_path = PARTS_DIR / f"frame_{visual_key}.png"
     frame = Image.open(frame_path).convert("RGBA").resize((CARD_W, CARD_H), Image.LANCZOS)
     canvas.alpha_composite(frame, (0, 0))
 
     # 4. Rarity badge (top-left)
     badge_path = PARTS_DIR / f"badge_{rkey}.png"
     badge = Image.open(badge_path).convert("RGBA")
-    target_bh = 148 if rarity == "SSR" else 138 if rarity == "SR" else 132
+    target_bh = 142 if rarity == "SECRET" else 148 if rarity == "SSR" else 138 if rarity == "SR" else 132
     bw = int(round(badge.width * (target_bh / badge.height)))
     badge = badge.resize((bw, target_bh), Image.LANCZOS)
-    canvas.alpha_composite(badge, (26, 26))
+    canvas.alpha_composite(badge, (24, 26))
 
     # 5. ID Pill (top-right)
     overlay = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
@@ -158,21 +161,24 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
         "R": (132, 232, 245, 235),
         "SR": (255, 212, 102, 245),
         "SSR": (255, 232, 155, 255),
+        "SECRET": (255, 196, 242, 255),
     }.get(rarity, (132, 232, 245, 235))
     pill_bg = {
         "R": (8, 30, 44, 215),
         "SR": (36, 16, 6, 225),
         "SSR": (16, 14, 44, 232),
+        "SECRET": (28, 12, 54, 238),
     }.get(rarity, (8, 30, 44, 215))
 
-    pill_rect = [500, 40, 676, 94]
+    pill_rect = [488, 40, 676, 94] if rarity == "SECRET" else [500, 40, 676, 94]
+    pill_cx = (pill_rect[0] + pill_rect[2]) // 2
     odraw.rounded_rectangle(pill_rect, radius=27, fill=pill_bg, outline=pill_border, width=3)
     draw_text_with_outline(
         odraw,
-        (588, 67),
-        f"No.{card_id}",
+        (pill_cx, 67),
+        display_id,
         font_id,
-        fill=(255, 255, 255, 255),
+        fill=(255, 244, 196, 255) if rarity == "SECRET" else (255, 255, 255, 255),
         stroke_fill=(6, 12, 24, 220),
         stroke_width=3,
         anchor="mm",
@@ -183,11 +189,13 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
         "R": (245, 253, 255, 255),
         "SR": (255, 240, 178, 255),
         "SSR": (255, 248, 200, 255),
+        "SECRET": (255, 244, 210, 255),
     }.get(rarity, (245, 253, 255, 255))
     sub_color = {
         "R": (168, 238, 248, 248),
         "SR": (255, 210, 142, 250),
         "SSR": (255, 206, 242, 255),
+        "SECRET": (180, 248, 236, 255),
     }.get(rarity, (168, 238, 248, 248))
 
     # Small situation pill / tag
@@ -260,10 +268,11 @@ def main():
     js_cards = []
     for card in manifest:
         card_img_rel = build_single_card(card, font_name, font_sub, font_id, font_tag)
-        print(f"Built No.{card['id']} [{card['rarity']}] {card['name']} -> {card_img_rel}")
+        display_id = card.get("display_id", f"No.{card['id']}")
+        print(f"Built {display_id} ({card['id']}) [{card['rarity']}] {card['name']} -> {card_img_rel}")
         js_cards.append({
             "id": card["id"],
-            "displayId": f"No.{card['id']}",
+            "displayId": display_id,
             "rarity": card["rarity"].upper(),
             "name": card["name"],
             "subtitle": card.get("subtitle", ""),

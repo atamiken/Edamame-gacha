@@ -14,10 +14,13 @@
 
   const CARDS = Array.isArray(window.PENGUIN_CARDS) ? window.PENGUIN_CARDS : [];
   const CARD_MAP = new Map(CARDS.map((c) => [c.id, c]));
+  const isRainbowRarity = (r) => r === 'SSR' || r === 'SECRET';
   const POOL_BY_RARITY = {
-    SSR: CARDS.filter((c) => c.rarity === 'SSR'),
-    SR:  CARDS.filter((c) => c.rarity === 'SR'),
-    R:   CARDS.filter((c) => c.rarity === 'R'),
+    RAINBOW: CARDS.filter((c) => isRainbowRarity(c.rarity)),
+    SECRET:  CARDS.filter((c) => c.rarity === 'SECRET'),
+    SSR:     CARDS.filter((c) => c.rarity === 'SSR'),
+    SR:      CARDS.filter((c) => c.rarity === 'SR'),
+    R:       CARDS.filter((c) => c.rarity === 'R'),
   };
 
   // -------------------- Session State (persisted until game end) --------------------
@@ -25,7 +28,7 @@
     soundEnabled: true,
     totalPulls: 0,
     totalBatches: 0,
-    rarityCounts: { SSR: 0, SR: 0, R: 0 },
+    rarityCounts: { SECRET: 0, SSR: 0, SR: 0, R: 0 },
     ownedCounts: {},
     history: [],
     currentBatch: [],
@@ -114,7 +117,7 @@
           tone(659.25, 0, 0.16, 'triangle', 0.1);
           tone(987.77, 0.06, 0.24, 'sine', 0.11);
           tone(1318.51, 0.12, 0.30, 'triangle', 0.09);
-        } else if (rarity === 'SSR') {
+        } else if (rarity === 'SSR' || rarity === 'SECRET') {
           // Short, punchy brass-chime fanfare ("Ta-Ta-Ta-TAAAN!" ~0.60s)
           tone(523.25, 0.00, 0.09, 'sawtooth', 0.065); // C5
           tone(523.25, 0.00, 0.10, 'triangle', 0.09);
@@ -174,22 +177,23 @@
     }
 
     function spawnBurst(tier, cx = w / 2, cy = h / 2) {
+      const normalized = tier === 'SECRET' ? 'SSR' : tier;
       const palettes = {
         R:   ['#baf6ff', '#49d9e8', '#ffffff'],
         SR:  ['#fff4b8', '#ffbe3b', '#ff8c2b', '#ffffff'],
         SSR: ['#ff80cf', '#ffe97d', '#6ef7dc', '#7eb3ff', '#ffffff'],
       };
-      const colors = palettes[tier] || palettes.R;
-      const count = tier === 'SSR' ? 110 : tier === 'SR' ? 62 : 34;
+      const colors = palettes[normalized] || palettes.R;
+      const count = normalized === 'SSR' ? 110 : normalized === 'SR' ? 62 : 34;
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = (tier === 'SSR' ? 3.5 : 2.2) + Math.random() * (tier === 'SSR' ? 9.5 : 6);
+        const speed = (normalized === 'SSR' ? 3.5 : 2.2) + Math.random() * (normalized === 'SSR' ? 9.5 : 6);
         bursts.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 1.2,
-          size: 3 + Math.random() * (tier === 'SSR' ? 6 : 4),
+          size: 3 + Math.random() * (normalized === 'SSR' ? 6 : 4),
           color: colors[Math.floor(Math.random() * colors.length)],
           life: 1.0,
           decay: 0.012 + Math.random() * 0.016,
@@ -391,17 +395,16 @@
   function rollSingleSlot(isTenthSlot) {
     const table = isTenthSlot ? RATES.TENTH_SLOT : RATES.NORMAL_SLOT;
     const r = Math.random();
-    let rarity = 'R';
-    if (r < table.SSR && POOL_BY_RARITY.SSR.length > 0) {
-      rarity = 'SSR';
-    } else if (r < table.SSR + table.SR && POOL_BY_RARITY.SR.length > 0) {
-      rarity = 'SR';
-    } else if (POOL_BY_RARITY.R.length > 0) {
-      rarity = 'R';
-    } else {
-      rarity = POOL_BY_RARITY.SR.length > 0 ? 'SR' : 'SSR';
+    if (r < table.SSR && POOL_BY_RARITY.RAINBOW.length > 0) {
+      return pickRandom(POOL_BY_RARITY.RAINBOW);
     }
-    return pickRandom(POOL_BY_RARITY[rarity]);
+    if (r < table.SSR + table.SR && POOL_BY_RARITY.SR.length > 0) {
+      return pickRandom(POOL_BY_RARITY.SR);
+    }
+    if (POOL_BY_RARITY.R.length > 0) {
+      return pickRandom(POOL_BY_RARITY.R);
+    }
+    return pickRandom(POOL_BY_RARITY.SR.length > 0 ? POOL_BY_RARITY.SR : POOL_BY_RARITY.RAINBOW);
   }
 
   function executeTenPull() {
@@ -441,6 +444,7 @@
   function syncSessionUI() {
     const catalogSize = CARDS.length;
     const unique = uniqueOwnedCount();
+    const topRainbowCount = (state.rarityCounts.SSR || 0) + (state.rarityCounts.SECRET || 0);
 
     dom.hdrCatalogTotal.textContent = catalogSize;
     dom.titleCardCount.textContent = catalogSize;
@@ -457,8 +461,8 @@
 
     dom.statTotalPulls.textContent = state.totalPulls;
     dom.statTotalBatches.textContent = `${state.totalBatches}回（10連）`;
-    dom.statSsrCount.textContent = state.rarityCounts.SSR;
-    dom.statSsrRate.textContent = formatPct(state.rarityCounts.SSR, state.totalPulls);
+    dom.statSsrCount.textContent = topRainbowCount;
+    dom.statSsrRate.textContent = formatPct(topRainbowCount, state.totalPulls);
     dom.statSrCount.textContent = state.rarityCounts.SR;
     dom.statSrRate.textContent = formatPct(state.rarityCounts.SR, state.totalPulls);
     dom.statRCount.textContent = state.rarityCounts.R;
@@ -467,7 +471,7 @@
     dom.statCompPct.textContent = `${Math.round((unique / Math.max(1, catalogSize)) * 100)}%`;
 
     if (unique === catalogSize && catalogSize > 0) {
-      dom.continueDesc.textContent = `おめでとうございます！全${catalogSize}種類コンプリート達成！（累計記録はゲーム終了まで保持されます）`;
+      dom.continueDesc.textContent = `おめでとうございます！全${catalogSize}種類（シークレット含む）コンプリート達成！`;
     } else {
       const remaining = catalogSize - unique;
       dom.continueDesc.textContent = `全${catalogSize}種コンプリートまであと ${remaining} 種！累計結果はゲーム終了まで保持されます。`;
@@ -514,10 +518,11 @@
     state.skipRequested = false;
 
     const batch = executeTenPull();
-    const hasSSR = batch.some((item) => item.card.rarity === 'SSR');
+    const hasSecret = batch.some((item) => item.card.rarity === 'SECRET');
+    const hasRainbow = batch.some((item) => isRainbowRarity(item.card.rarity));
     const hasSR = batch.some((item) => item.card.rarity === 'SR');
-    const topTier = hasSSR ? 'SSR' : hasSR ? 'SR' : 'R';
-    const useUpgradeFakeout = hasSSR && Math.random() < 0.55;
+    const topTier = hasRainbow ? 'SSR' : hasSR ? 'SR' : 'R';
+    const useUpgradeFakeout = hasRainbow && Math.random() < 0.55;
 
     dom.summonStage.dataset.tier = 'R';
     dom.summonStage.classList.remove('shake');
@@ -540,22 +545,24 @@
       }, 760);
     }
 
-    if (hasSSR) {
+    if (hasRainbow) {
       const ssrDelay = useUpgradeFakeout ? 1520 : 860;
       schedule(() => {
         if (state.skipRequested) return;
         dom.summonStage.dataset.tier = 'SSR';
         dom.summonStage.classList.add('shake');
-        dom.summonKicker.textContent = useUpgradeFakeout ? '★ 虹色昇格!! ★' : '★ RAINBOW SSR SIGNAL!! ★';
+        dom.summonKicker.textContent = useUpgradeFakeout
+          ? '★ 虹色昇格!! ★'
+          : hasSecret ? '★ RAINBOW SECRET SIGNAL!! ★' : '★ RAINBOW SSR SIGNAL!! ★';
         dom.summonMessage.textContent = useUpgradeFakeout
           ? '朝陽が七色の虹へ昇格！！伝説の気配がする！！'
-          : '七色の虹が海辺を照らし出した！！SSR確定！！';
+          : '七色の虹が海辺を照らし出した！！最高レア確定！！';
         AudioFX.tierShift('SSR');
         ParticleFX.spawnBurst('SSR');
       }, ssrDelay);
     }
 
-    const burstTime = hasSSR && useUpgradeFakeout ? 2400 : 1760;
+    const burstTime = hasRainbow && useUpgradeFakeout ? 2400 : 1760;
     schedule(() => {
       if (state.skipRequested) return;
       dom.summonFlashLayer.classList.add('flash-go');
@@ -639,7 +646,7 @@
     }
 
     let delay = 220;
-    let firstSSRShown = false;
+    let firstRainbowShown = false;
 
     slotElements.forEach(({ btn, entry }, idx) => {
       const stepDelay = delay;
@@ -647,13 +654,13 @@
         if (!btn.classList.contains('is-flipped')) {
           flipSingleSlot(btn, entry, idx);
         }
-        if (entry.card.rarity === 'SSR' && !firstSSRShown) {
-          firstSSRShown = true;
+        if (isRainbowRarity(entry.card.rarity) && !firstRainbowShown) {
+          firstRainbowShown = true;
           openSsrSpotlight(entry.card);
         }
       }, stepDelay);
 
-      delay += entry.card.rarity === 'SSR' ? 400 : entry.card.rarity === 'SR' ? 240 : 150;
+      delay += isRainbowRarity(entry.card.rarity) ? 400 : entry.card.rarity === 'SR' ? 240 : 150;
     });
 
     schedule(() => {
@@ -664,7 +671,7 @@
   function flipSingleSlot(btn, entry, idx = 0) {
     btn.classList.add('is-flipped');
     AudioFX.flip(entry.card.rarity, idx);
-    if (entry.card.rarity === 'SR' || entry.card.rarity === 'SSR') {
+    if (entry.card.rarity === 'SR' || isRainbowRarity(entry.card.rarity)) {
       const rect = btn.getBoundingClientRect();
       ParticleFX.spawnBurst(entry.card.rarity, rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
@@ -684,16 +691,19 @@
     dom.btnRevealAll.classList.add('hidden');
     dom.continuePanel.classList.remove('is-locked');
 
-    const counts = { SSR: 0, SR: 0, R: 0 };
-    batch.forEach((b) => { counts[b.card.rarity] += 1; });
+    const counts = { SECRET: 0, SSR: 0, SR: 0, R: 0 };
+    batch.forEach((b) => { counts[b.card.rarity] = (counts[b.card.rarity] || 0) + 1; });
 
     const badgeHtml = [];
-    if (counts.SSR > 0) badgeHtml.push(`<span class="batch-badge batch-badge-ssr">SSR ×${counts.SSR}</span>`);
-    if (counts.SR > 0)  badgeHtml.push(`<span class="batch-badge batch-badge-sr">SR ×${counts.SR}</span>`);
-    if (counts.R > 0)   badgeHtml.push(`<span class="batch-badge batch-badge-r">R ×${counts.R}</span>`);
+    if (counts.SECRET > 0) badgeHtml.push(`<span class="batch-badge batch-badge-ssr">SECRET ×${counts.SECRET}</span>`);
+    if (counts.SSR > 0)    badgeHtml.push(`<span class="batch-badge batch-badge-ssr">SSR ×${counts.SSR}</span>`);
+    if (counts.SR > 0)     badgeHtml.push(`<span class="batch-badge batch-badge-sr">SR ×${counts.SR}</span>`);
+    if (counts.R > 0)      badgeHtml.push(`<span class="batch-badge batch-badge-r">R ×${counts.R}</span>`);
     dom.batchBadges.innerHTML = badgeHtml.join('');
 
-    if (counts.SSR > 0) {
+    if (counts.SECRET > 0) {
+      dom.resultsHeading.textContent = '★ 幻のSECRET降臨！！ ★';
+    } else if (counts.SSR > 0) {
       dom.resultsHeading.textContent = '★ 虹の奇跡・SSR降臨！！ ★';
     } else if (counts.SR >= 2) {
       dom.resultsHeading.textContent = '朝陽のSR大量ゲット！！';
@@ -702,11 +712,15 @@
     }
 
     syncSessionUI();
-    AudioFX.complete(counts.SSR > 0);
+    AudioFX.complete(counts.SSR + counts.SECRET > 0);
   }
 
-  // -------------------- SSR Spotlight Overlay --------------------
+  // -------------------- SSR / SECRET Spotlight Overlay --------------------
   function openSsrSpotlight(card) {
+    const kicker = dom.srSpotlight.querySelector('.sr-spotlight-kicker');
+    if (kicker) {
+      kicker.textContent = card.rarity === 'SECRET' ? '★ SECRET GET!! ★' : '★ RAINBOW SSR GET!! ★';
+    }
     dom.srSpotlightImg.src = `./${card.image}`;
     dom.srSpotlightName.textContent = `${card.displayId} ${card.name}`;
     dom.srSpotlightSub.textContent = `${card.subtitle} — ${card.flavor}`;
@@ -726,27 +740,32 @@
     state.isAnimating = false;
 
     const total = state.totalPulls;
-    const ssr = state.rarityCounts.SSR;
-    const sr = state.rarityCounts.SR;
-    const r = state.rarityCounts.R;
+    const secret = state.rarityCounts.SECRET || 0;
+    const ssr = state.rarityCounts.SSR || 0;
+    const topRainbow = secret + ssr;
+    const sr = state.rarityCounts.SR || 0;
+    const r = state.rarityCounts.R || 0;
     const unique = uniqueOwnedCount();
     const catalog = CARDS.length;
 
     let rankTitle = '浜辺の飼育員見習い';
     let rankComment = 'えだまめちゃんとの旅はまだ始まったばかり！またいつでも引きに来てください。';
 
-    if (unique === catalog && ssr >= 2) {
+    if (unique === catalog && topRainbow >= 2) {
       rankTitle = '伝説のえだまめちゃん神（ゴッド）';
-      rankComment = `全${catalog}種コンプリート＆SSR ${ssr}枚！もはやフンボルト海流の支配者レベルの豪運です！`;
+      rankComment = `全${catalog}種コンプリート＆最高レア ${topRainbow}枚！もはやフンボルト海流の支配者レベルの豪運です！`;
     } else if (unique === catalog) {
       rankTitle = '全種コンプ達成・ペンギンマスター';
       rankComment = `見事、全${catalog}種類のえだまめちゃんを完全制覇しました！`;
-    } else if (ssr >= 1 && total <= 30) {
+    } else if (secret >= 1) {
+      rankTitle = 'シークレット発見者・伝説の目撃者';
+      rankComment = `幻のシークレットカードを${secret}枚お迎え！！超レアな奇跡を引き当てました！`;
+    } else if (topRainbow >= 1 && total <= 30) {
       rankTitle = '神引きレインボー召喚士';
-      rankComment = `わずか${total}連で1%のSSRを引き当てる驚異の引き強！！`;
-    } else if (ssr >= 1) {
+      rankComment = `わずか${total}連で1%の虹枠を引き当てる驚異の引き強！！`;
+    } else if (topRainbow >= 1) {
       rankTitle = '虹を目撃せし飼育員';
-      rankComment = `1%の虹エフェクトSSRを${ssr}枚お迎え！素晴らしいガチャ運でした。`;
+      rankComment = `1%の虹エフェクトSSRを${topRainbow}枚お迎え！素晴らしいガチャ運でした。`;
     } else if (total >= 100) {
       rankTitle = '不屈のサボテン海辺ダイバー';
       rankComment = `${total}連の熱意に拍手！次こそきっと七色の虹が見えるはず…！`;
@@ -759,11 +778,13 @@
     dom.summaryRankComment.textContent = rankComment;
     dom.sumTotalPulls.textContent = `${total}連`;
     dom.sumUniqueKinds.textContent = `${unique} / ${catalog}種`;
-    dom.sumSsr.textContent = `${ssr}枚 (${formatPct(ssr, total)})`;
+    dom.sumSsr.textContent = secret > 0
+      ? `${topRainbow}枚 (内SEC ${secret})`
+      : `${topRainbow}枚 (${formatPct(topRainbow, total)})`;
     dom.sumSr.textContent = `${sr}枚 (${formatPct(sr, total)})`;
     dom.sumR.textContent = `${r}枚 (${formatPct(r, total)})`;
 
-    const rarityOrder = { SSR: 0, SR: 1, R: 2 };
+    const rarityOrder = { SECRET: 0, SSR: 1, SR: 2, R: 3 };
     const acquired = CARDS
       .filter((c) => (state.ownedCounts[c.id] || 0) > 0)
       .sort((a, b) => (rarityOrder[a.rarity] - rarityOrder[b.rarity]) || a.id.localeCompare(b.id));
@@ -802,7 +823,7 @@
     clearScheduled();
     state.totalPulls = 0;
     state.totalBatches = 0;
-    state.rarityCounts = { SSR: 0, SR: 0, R: 0 };
+    state.rarityCounts = { SECRET: 0, SSR: 0, SR: 0, R: 0 };
     state.ownedCounts = {};
     state.history = [];
     state.currentBatch = [];
@@ -848,38 +869,43 @@
   function openRatesModal() {
     AudioFX.click();
 
-    const tiers = [
-      { key: 'SSR', label: 'SSR（虹エフェクト）' },
-      { key: 'SR',  label: 'SR（朝陽エフェクト）' },
-      { key: 'R',   label: 'R（岩とサボテンの浜辺）' },
+    const rainbowTotal = Math.max(1, POOL_BY_RARITY.RAINBOW.length);
+    const secCount = POOL_BY_RARITY.SECRET.length;
+    const ssrCount = POOL_BY_RARITY.SSR.length;
+    const secRate = (RATES.NORMAL_SLOT.SSR * (secCount / rainbowTotal) * 100).toFixed(2);
+    const ssrRate = (RATES.NORMAL_SLOT.SSR * (ssrCount / rainbowTotal) * 100).toFixed(2);
+
+    const rows = [
+      { key: 'SECRET', label: 'SECRET（シークレット・虹）', count: secCount, nPct: `${secRate}%`, tPct: `${secRate}%` },
+      { key: 'SSR',    label: 'SSR（虹エフェクト）',        count: ssrCount, nPct: `${ssrRate}%`, tPct: `${ssrRate}%` },
+      { key: 'SR',     label: 'SR（朝陽エフェクト）',       count: POOL_BY_RARITY.SR.length, nPct: `${(RATES.NORMAL_SLOT.SR * 100).toFixed(1)}%`, tPct: `${(RATES.TENTH_SLOT.SR * 100).toFixed(1)}%` },
+      { key: 'R',      label: 'R（岩とサボテンの浜辺）',    count: POOL_BY_RARITY.R.length,  nPct: `${(RATES.NORMAL_SLOT.R * 100).toFixed(1)}%`,  tPct: `${(RATES.TENTH_SLOT.R * 100).toFixed(1)}%` },
     ];
 
-    dom.ratesSummaryTbody.innerHTML = tiers.map(({ key, label }) => {
-      const count = POOL_BY_RARITY[key].length;
-      const normalPct = `${(RATES.NORMAL_SLOT[key] * 100).toFixed(1)}%`;
-      const tenthPct = `${(RATES.TENTH_SLOT[key] * 100).toFixed(1)}%`;
-      return `
-        <tr>
-          <td><span class="rarity-pill" data-rarity="${key}">${key}</span> ${label}</td>
-          <td>${count}種</td>
-          <td><strong>${normalPct}</strong></td>
-          <td><strong>${tenthPct}</strong></td>
-        </tr>
-      `;
-    }).join('');
+    dom.ratesSummaryTbody.innerHTML = rows.map((row) => `
+      <tr>
+        <td><span class="rarity-pill" data-rarity="${row.key}">${row.key}</span> ${row.label}</td>
+        <td>${row.count}種</td>
+        <td><strong>${row.nPct}</strong></td>
+        <td><strong>${row.tPct}</strong></td>
+      </tr>
+    `).join('');
 
-    const rarityOrder = { SSR: 0, SR: 1, R: 2 };
+    const rarityOrder = { SECRET: 0, SSR: 1, SR: 2, R: 3 };
     const sorted = [...CARDS].sort((a, b) => (rarityOrder[a.rarity] - rarityOrder[b.rarity]) || a.id.localeCompare(b.id));
 
     dom.ratesCardsList.innerHTML = sorted.map((card) => {
-      const poolLen = Math.max(1, POOL_BY_RARITY[card.rarity].length);
-      const normalEach = ((RATES.NORMAL_SLOT[card.rarity] / poolLen) * 100).toFixed(3);
-      const tenthEach = ((RATES.TENTH_SLOT[card.rarity] / poolLen) * 100).toFixed(3);
+      const isTop = isRainbowRarity(card.rarity);
+      const poolLen = isTop ? rainbowTotal : Math.max(1, POOL_BY_RARITY[card.rarity].length);
+      const rateKey = isTop ? 'SSR' : card.rarity;
+      const normalEach = ((RATES.NORMAL_SLOT[rateKey] / poolLen) * 100).toFixed(3);
+      const tenthEach = ((RATES.TENTH_SLOT[rateKey] / poolLen) * 100).toFixed(3);
+      const isHiddenSecret = card.rarity === 'SECRET' && !(state.ownedCounts[card.id] > 0);
       return `
         <div class="rates-card-row">
           <span class="rarity-pill" data-rarity="${card.rarity}">${card.rarity}</span>
           <code>${card.displayId}</code>
-          <span><strong>${card.name}</strong> <small style="color:var(--text-muted)">(${card.subtitle})</small></span>
+          <span><strong>${isHiddenSecret ? '？？？ (シークレット)' : card.name}</strong> ${isHiddenSecret ? '' : `<small style="color:var(--text-muted)">(${card.subtitle})</small>`}</span>
           <span class="rates-card-pct">通常 ${normalEach}% / 10枠目 ${tenthEach}%</span>
         </div>
       `;
@@ -966,14 +992,17 @@
 
     dom.historyList.innerHTML = '';
     state.history.forEach((batch) => {
+      const sec = batch.cards.filter((c) => c.rarity === 'SECRET').length;
       const ssr = batch.cards.filter((c) => c.rarity === 'SSR').length;
       const sr = batch.cards.filter((c) => c.rarity === 'SR').length;
+      const r = 10 - sec - ssr - sr;
+      const secStr = sec > 0 ? `SECRET: ${sec} / ` : '';
       const cardEl = document.createElement('div');
       cardEl.className = 'history-batch-card';
       cardEl.innerHTML = `
         <div class="history-batch-head">
           <span>第${batch.batchNo}回（10連）</span>
-          <span>SSR: ${ssr} / SR: ${sr} / R: ${10 - ssr - sr}</span>
+          <span>${secStr}SSR: ${ssr} / SR: ${sr} / R: ${r}</span>
         </div>
         <div class="history-mini-grid"></div>
       `;
