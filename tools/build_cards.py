@@ -82,13 +82,13 @@ def make_penguin_shadow_and_glow(cutout: Image.Image, rarity: str):
 
     # Subtle rarity rim glow
     glow_colors = {
-        "N": (190, 235, 255, 0),
-        "R": (255, 224, 115, 0),
-        "SR": (255, 235, 160, 0),
+        "R": (175, 242, 255, 0),
+        "SR": (255, 206, 112, 0),
+        "SSR": (255, 238, 175, 0),
     }
-    glow_strength = {"N": 0.32, "R": 0.58, "SR": 0.80}[rarity]
-    glow_radius = {"N": 12, "R": 20, "SR": 28}[rarity]
-    glow = Image.new("RGBA", cutout.size, glow_colors[rarity])
+    glow_strength = {"R": 0.30, "SR": 0.62, "SSR": 0.82}.get(rarity, 0.3)
+    glow_radius = {"R": 12, "SR": 22, "SSR": 30}.get(rarity, 12)
+    glow = Image.new("RGBA", cutout.size, glow_colors.get(rarity, (175, 242, 255, 0)))
     glow.putalpha(alpha.point(lambda a: int(a * glow_strength)))
     glow = glow.filter(ImageFilter.GaussianBlur(radius=glow_radius))
 
@@ -100,7 +100,7 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
     rkey = rarity.lower()
     card_id = card["id"]
 
-    # 1. Background
+    # 1. Background (Humboldt rocky cactus beach: R=day, SR=sunrise, SSR=rainbow)
     bg_path = PARTS_DIR / f"bg_{rkey}.jpg"
     canvas = cover_resize(Image.open(bg_path).convert("RGBA"), CARD_W, CARD_H)
 
@@ -127,10 +127,8 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
 
     px = (CARD_W - nw) // 2 + offset_x
     if framing == "bust":
-        # Anchor bottom of bust into the nameplate gradient so crop looks seamless
         py = 835 - nh + offset_y
     else:
-        # Stand full-body penguin cleanly above the nameplate divider
         py = 748 - nh + offset_y
 
     # Glow + Shadow + Cutout
@@ -147,25 +145,25 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
     # 4. Rarity badge (top-left)
     badge_path = PARTS_DIR / f"badge_{rkey}.png"
     badge = Image.open(badge_path).convert("RGBA")
-    target_bh = 152 if rarity == "SR" else 136
+    target_bh = 148 if rarity == "SSR" else 138 if rarity == "SR" else 132
     bw = int(round(badge.width * (target_bh / badge.height)))
     badge = badge.resize((bw, target_bh), Image.LANCZOS)
-    canvas.alpha_composite(badge, (28, 28))
+    canvas.alpha_composite(badge, (26, 26))
 
     # 5. ID Pill (top-right)
     overlay = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
 
     pill_border = {
-        "N": (145, 212, 255, 235),
-        "R": (255, 218, 102, 245),
-        "SR": (255, 230, 150, 255),
-    }[rarity]
+        "R": (132, 232, 245, 235),
+        "SR": (255, 212, 102, 245),
+        "SSR": (255, 232, 155, 255),
+    }.get(rarity, (132, 232, 245, 235))
     pill_bg = {
-        "N": (10, 28, 48, 215),
-        "R": (10, 24, 44, 225),
-        "SR": (20, 14, 48, 232),
-    }[rarity]
+        "R": (8, 30, 44, 215),
+        "SR": (36, 16, 6, 225),
+        "SSR": (16, 14, 44, 232),
+    }.get(rarity, (8, 30, 44, 215))
 
     pill_rect = [500, 40, 676, 94]
     odraw.rounded_rectangle(pill_rect, radius=27, fill=pill_bg, outline=pill_border, width=3)
@@ -182,15 +180,15 @@ def build_single_card(card: dict, font_name, font_sub, font_id, font_tag):
 
     # 6. Bottom Nameplate text
     name_color = {
-        "N": (245, 252, 255, 255),
-        "R": (255, 240, 175, 255),
-        "SR": (255, 246, 195, 255),
-    }[rarity]
+        "R": (245, 253, 255, 255),
+        "SR": (255, 240, 178, 255),
+        "SSR": (255, 248, 200, 255),
+    }.get(rarity, (245, 253, 255, 255))
     sub_color = {
-        "N": (180, 224, 250, 245),
-        "R": (165, 238, 255, 250),
-        "SR": (255, 206, 242, 255),
-    }[rarity]
+        "R": (168, 238, 248, 248),
+        "SR": (255, 210, 142, 250),
+        "SSR": (255, 206, 242, 255),
+    }.get(rarity, (168, 238, 248, 248))
 
     # Small situation pill / tag
     tag_text = f"◆ {card.get('tag', 'えだまめちゃんコレクション')} ◆"
