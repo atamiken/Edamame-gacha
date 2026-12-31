@@ -174,13 +174,13 @@ window.PENGUIN_CARDS = [
     "id": "015",
     "displayId": "No.015",
     "rarity": "R",
-    "name": "首のばし偵察中",
-    "subtitle": "あたりを観察するえだまめちゃん",
-    "tag": "偵察モード",
-    "flavor": "ぐーんと首を伸ばして周囲をチェック。面白そうな気配を逃さない。",
+    "name": "岩場をトコトコお出かけ",
+    "subtitle": "軽やかに歩くえだまめちゃん",
+    "tag": "おさんぽモード",
+    "flavor": "岩の上をピンクの足でトコトコ歩く可愛らしい一瞬。トレードマークの黄緑バンドもくっきり！",
     "image": "assets/cards/card_015.png",
     "cutout": "assets/cutouts/penguin_015.png",
-    "sourceFile": "DSC04882.JPG"
+    "sourceFile": "upload_adult_05.jpg"
   },
   {
     "id": "016",

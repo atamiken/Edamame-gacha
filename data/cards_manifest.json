@@ -184,15 +184,15 @@
   {
     "id": "015",
     "rarity": "R",
-    "name": "首のばし偵察中",
-    "subtitle": "あたりを観察するえだまめちゃん",
-    "tag": "偵察モード",
-    "flavor": "ぐーんと首を伸ばして周囲をチェック。面白そうな気配を逃さない。",
+    "name": "岩場をトコトコお出かけ",
+    "subtitle": "軽やかに歩くえだまめちゃん",
+    "tag": "おさんぽモード",
+    "flavor": "岩の上をピンクの足でトコトコ歩く可愛らしい一瞬。トレードマークの黄緑バンドもくっきり！",
     "cutout": "assets/cutouts/penguin_015.png",
-    "source_file": "DSC04882.JPG",
-    "framing": "bust",
-    "scale": 1.0,
-    "offset_y": 24
+    "source_file": "upload_adult_05.jpg",
+    "framing": "full",
+    "scale": 0.98,
+    "offset_y": -6
   },
   {
     "id": "016",
