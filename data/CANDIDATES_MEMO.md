@@ -37,4 +37,18 @@ Google Drive素材フォルダ（`えだまめちゃん` / ID: `1gbOj-L7JgEBa_W1
 ## 2. 追加スキャン用リザーブ（50枚・全期間から均等抽出）
 
 さらに残り500枚以上の未使用JPEGから均等にピックアップした候補リストを [`next_candidates.json`](./next_candidates.json) に保存しています。
-次回「51〜100種類を追加して」とご指示いただければ、この控えから優先的に切り抜き・カード化を進められます。
+
+## 3. 追加アップロード候補リザーブ（今後の104種〜拡張用）
+
+v3.1 差し替え時にご提供いただいた写真のうち、今回枠外となった有力候補も保管しています（ローカル控: `/home/antigravity/work/reserve_uploads/`）：
+- `adult_batch_photo-1.jpg` — 正面どアップ（R/SR向け）
+- `adult_batch_photo-2.jpg` — 青バケツで空を見上げるポーズ（SR向け）
+- `adult_batch_photo-5.jpg` — 岩場をトコトコ歩く全身姿（R向け）
+- `chick_batch_photo-1.jpg` — 青いカゴの中の小さなヒナ＆影（SR向け）
+- `chick_batch_photo-4.jpg` — 産毛と白いお腹の換羽途中ヒナ（R向け）
+- `chick_batch_photo-6.jpg` — ふわふわ首元のヤング＆緑バンド（R向け）
+- `chick_batch_photo-8.jpg` — きりっと凛々しいヤング正面（R向け）
+- `chick_batch_photo-9.jpg` — 水面スプラッシュ・両翼広げ潜航（SR向け）
+- `chick_batch_photo-10.jpg` — ヤング期クローズアップ横顔（R向け）
+- その他、Google Drive整理済み未使用候補の有力枠：`IMG_3909.JPG`（正面ドアップ）、`DSC04307.jpg`（ぺたんこ飛行機ポーズ）、`IMG_7073.JPG`、`IMG_9742.JPG` など
+

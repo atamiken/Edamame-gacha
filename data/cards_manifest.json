@@ -122,7 +122,7 @@
     "name": "伝説のふわふわヒナ時代",
     "subtitle": "奇跡の幼少期えだまめちゃん",
     "tag": "SSR・メモリアル",
-    "flavor": "もふもふの産毛に包まれていた貴重なヒナ時代のえだまめちゃん。1%の奇跡を引き当てた者だけが拝める至高の一枚！",
+    "flavor": "もふもふの産毛に包まれていた貴重なヒナ時代のえだまめちゃん。虹枠の奇跡を引き当てた者だけが拝める至高の一枚！",
     "cutout": "assets/cutouts/penguin_010.png",
     "source_file": "IMG_8210.JPG",
     "framing": "bust",
@@ -379,15 +379,15 @@
   {
     "id": "030",
     "rarity": "R",
-    "name": "ガラス越しの視線",
-    "subtitle": "じっと外を見るえだまめちゃん",
-    "tag": "観察モード",
-    "flavor": "ガラス越しに人間たちのほうを観察中。実は見られているのはこちらのほうかも。",
+    "name": "もふもふヒナの後ろ姿",
+    "subtitle": "ぬいぐるみみたいなえだまめちゃん",
+    "tag": "ヒナ時代",
+    "flavor": "産毛に包まれた小さな背中にちょこんと広がった両フリッパー。まるでぬいぐるみのような愛おしさ！",
     "cutout": "assets/cutouts/penguin_030.png",
-    "source_file": "DSC08456.JPG",
-    "framing": "bust",
-    "scale": 1.02,
-    "offset_y": 26
+    "source_file": "upload_chick_03.jpg",
+    "framing": "full",
+    "scale": 0.96,
+    "offset_y": -4
   },
   {
     "id": "031",
@@ -496,15 +496,15 @@
   {
     "id": "039",
     "rarity": "SR",
-    "name": "赤バケツの背負い手",
-    "subtitle": "バケツと戯れるえだまめちゃん",
-    "tag": "バケツ・SR",
-    "flavor": "赤いバケツを背負うように翼を広げた奇跡の瞬間！遊び心あふれるレアショット。",
+    "name": "もふもふヒナのド正面",
+    "subtitle": "産毛まんまる幼少期えだまめちゃん",
+    "tag": "ヒナ時代・SR",
+    "flavor": "ふわふわの産毛に包まれたまんまる顔でカメラをじっと見つめる至高のヒナ時代！破壊力抜群の可愛さ！",
     "cutout": "assets/cutouts/penguin_039.png",
-    "source_file": "DSC05560.JPG",
-    "framing": "full",
-    "scale": 0.98,
-    "offset_y": -4
+    "source_file": "upload_chick_05.jpg",
+    "framing": "bust",
+    "scale": 1.0,
+    "offset_y": 22
   },
   {
     "id": "040",
@@ -529,8 +529,8 @@
     "cutout": "assets/cutouts/penguin_041.png",
     "source_file": "IMG_9584.JPG",
     "framing": "bust",
-    "scale": 1.04,
-    "offset_y": 10
+    "scale": 1.02,
+    "offset_y": 14
   },
   {
     "id": "042",
@@ -603,7 +603,7 @@
     "name": "本家・南国レイ水あび",
     "subtitle": "花のレイを纏うえだまめちゃん",
     "tag": "SSR・夏フェス",
-    "flavor": "色鮮やかな南国レイを首に掛けて水あびを楽しむ本家えだまめちゃん！出現率1%の華やかさ！",
+    "flavor": "色鮮やかな南国レイを首に掛けて水あびを楽しむ本家えだまめちゃん！虹枠ならではの華やかさ！",
     "cutout": "assets/cutouts/penguin_047.png",
     "source_file": "photo-6.jpg",
     "framing": "bust",
@@ -626,28 +626,29 @@
   {
     "id": "049",
     "rarity": "SSR",
-    "name": "赤バケツ突入事件",
-    "subtitle": "頭からダイブしたえだまめちゃん",
-    "tag": "SSR・珍百景",
-    "flavor": "赤いバケツの中に頭をすっぽり突っ込んでお尻だけ飛び出した伝説のコミカルショット！",
+    "name": "逆立ち！？謎のアクロバット",
+    "subtitle": "頭からゴロンとひっくり返るえだまめちゃん",
+    "tag": "SSR・珍ポーズ伝説",
+    "flavor": "地面に頭をつけて両翼を真っすぐ天へ突き上げる奇跡のアクロバット！二度見どころか三度見必至の伝説SSR！",
     "cutout": "assets/cutouts/penguin_049.png",
-    "source_file": "DSC05558.JPG",
+    "source_file": "upload_adult_03.jpg",
     "framing": "full",
-    "scale": 0.98,
-    "offset_y": 20
+    "scale": 1.02,
+    "offset_y": 6
   },
   {
     "id": "050",
     "rarity": "SSR",
-    "name": "光降臨・神々しきヒナ",
-    "subtitle": "後光が差す幼少期えだまめちゃん",
-    "tag": "SSR・神話",
-    "flavor": "暗闇の中で産毛が光り輝く奇跡のヒナ時代ショット。神々しさと尊さが極まった至宝！",
+    "name": "青バケツ・誇らしげ見上げ",
+    "subtitle": "空を仰ぐバケツえだまめちゃん",
+    "tag": "SSR・バケツ王者",
+    "flavor": "青いバケツにすっぽり収まり、くちばしを誇らしげに天へ掲げる堂々ショット！両翼を縁に乗せた貫禄のSSR！",
     "cutout": "assets/cutouts/penguin_050.png",
-    "source_file": "IMG_8205.JPG",
-    "framing": "bust",
-    "scale": 1.02,
-    "offset_y": 24
+    "source_file": "upload_adult_02.jpg",
+    "framing": "full",
+    "scale": 0.9,
+    "offset_y": 24,
+    "offset_x": 24
   },
   {
     "id": "051",
@@ -905,35 +906,35 @@
     "flavor": "バケツのど真ん中からカメラ目線でビシッと決めたユーモラスな一枚！",
     "cutout": "assets/cutouts/penguin_070.png",
     "source_file": "DSC05195.JPG",
-    "framing": "bust",
-    "scale": 1.02,
-    "offset_y": 22
+    "framing": "full",
+    "scale": 1.0,
+    "offset_y": 14
   },
   {
     "id": "071",
     "rarity": "R",
-    "name": "赤バケツと大格闘！",
-    "subtitle": "バケツ遊びに夢中なえだまめちゃん",
-    "tag": "バケツ遊び",
-    "flavor": "赤いバケツを相手に全身でアタック！遊び盛りなやんちゃな一面。",
+    "name": "るんるん正面ステップ",
+    "subtitle": "片足を上げて歩くえだまめちゃん",
+    "tag": "おさんぽモード",
+    "flavor": "両フリッパーでバランスを取りながら片足をひょいっと上げて軽快ウォーク！ご機嫌度MAXの一枚。",
     "cutout": "assets/cutouts/penguin_071.png",
-    "source_file": "DSC05561.JPG",
+    "source_file": "upload_adult_04.jpg",
     "framing": "full",
     "scale": 0.98,
-    "offset_y": 14
+    "offset_y": -8
   },
   {
     "id": "072",
     "rarity": "R",
-    "name": "赤バケツ運び屋さん",
-    "subtitle": "バケツを背負うえだまめちゃん",
-    "tag": "バケツ遊び",
-    "flavor": "赤いバケツの取っ手を器用に肩に掛けてトコトコ移動中の珍ショット！",
+    "name": "初々しい緑バンドのヒナ",
+    "subtitle": "産毛に緑バンドのえだまめちゃん",
+    "tag": "ヒナ時代",
+    "flavor": "まだふわふわの産毛が残る翼に、トレードマークの緑バンドがキラリ！成長の節目を刻む貴重な一枚。",
     "cutout": "assets/cutouts/penguin_072.png",
-    "source_file": "DSC05563.JPG",
-    "framing": "full",
-    "scale": 0.98,
-    "offset_y": -2
+    "source_file": "upload_chick_07.jpg",
+    "framing": "bust",
+    "scale": 1.02,
+    "offset_y": 22
   },
   {
     "id": "073",
@@ -997,8 +998,8 @@
     "cutout": "assets/cutouts/penguin_077.png",
     "source_file": "DSC09661.JPG",
     "framing": "full",
-    "scale": 1.0,
-    "offset_y": 16
+    "scale": 1.02,
+    "offset_y": 12
   },
   {
     "id": "078",
@@ -1159,15 +1160,15 @@
   {
     "id": "090",
     "rarity": "SR",
-    "name": "ヒナ時代・ちいさな叫び",
-    "subtitle": "もふもふ幼少期のえだまめちゃん",
+    "name": "ふわふわ産毛ケープのヒナ",
+    "subtitle": "換羽途中の幼少期えだまめちゃん",
     "tag": "メモリアル・SR",
-    "flavor": "ふわふわの産毛に包まれたヒナ時代に、小さなピンクのお口を開けて叫ぶ尊い一瞬！",
+    "flavor": "白いお腹の羽根が生え始めたのに、頭から背中だけもふもふの産毛ケープが残る可愛すぎる成長記録！",
     "cutout": "assets/cutouts/penguin_090.png",
-    "source_file": "IMG_8209.JPG",
+    "source_file": "upload_chick_04.jpg",
     "framing": "bust",
-    "scale": 1.02,
-    "offset_y": 24
+    "scale": 1.0,
+    "offset_y": 22
   },
   {
     "id": "091",
@@ -1179,8 +1180,8 @@
     "cutout": "assets/cutouts/penguin_091.png",
     "source_file": "DSC06714.JPG",
     "framing": "full",
-    "scale": 1.02,
-    "offset_y": 8
+    "scale": 1.04,
+    "offset_y": -188
   },
   {
     "id": "092",
@@ -1266,7 +1267,7 @@
     "name": "伝説のバケツ翼全開",
     "subtitle": "青バケツで羽ばたくえだまめちゃん",
     "tag": "SSR・バケツ伝説",
-    "flavor": "青いバケツの中から両翼を大きく広げて決めた究極の決めポーズ！出現率1%の看板ショット！",
+    "flavor": "青いバケツの中から両翼を大きく広げて決めた究極の決めポーズ！虹枠を代表する看板ショット！",
     "cutout": "assets/cutouts/penguin_098.png",
     "source_file": "IMG_3454.jpg",
     "framing": "full",

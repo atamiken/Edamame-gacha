@@ -117,7 +117,7 @@ window.PENGUIN_CARDS = [
     "name": "伝説のふわふわヒナ時代",
     "subtitle": "奇跡の幼少期えだまめちゃん",
     "tag": "SSR・メモリアル",
-    "flavor": "もふもふの産毛に包まれていた貴重なヒナ時代のえだまめちゃん。1%の奇跡を引き当てた者だけが拝める至高の一枚！",
+    "flavor": "もふもふの産毛に包まれていた貴重なヒナ時代のえだまめちゃん。虹枠の奇跡を引き当てた者だけが拝める至高の一枚！",
     "image": "assets/cards/card_010.png",
     "cutout": "assets/cutouts/penguin_010.png",
     "sourceFile": "IMG_8210.JPG"
@@ -354,13 +354,13 @@ window.PENGUIN_CARDS = [
     "id": "030",
     "displayId": "No.030",
     "rarity": "R",
-    "name": "ガラス越しの視線",
-    "subtitle": "じっと外を見るえだまめちゃん",
-    "tag": "観察モード",
-    "flavor": "ガラス越しに人間たちのほうを観察中。実は見られているのはこちらのほうかも。",
+    "name": "もふもふヒナの後ろ姿",
+    "subtitle": "ぬいぐるみみたいなえだまめちゃん",
+    "tag": "ヒナ時代",
+    "flavor": "産毛に包まれた小さな背中にちょこんと広がった両フリッパー。まるでぬいぐるみのような愛おしさ！",
     "image": "assets/cards/card_030.png",
     "cutout": "assets/cutouts/penguin_030.png",
-    "sourceFile": "DSC08456.JPG"
+    "sourceFile": "upload_chick_03.jpg"
   },
   {
     "id": "031",
@@ -462,13 +462,13 @@ window.PENGUIN_CARDS = [
     "id": "039",
     "displayId": "No.039",
     "rarity": "SR",
-    "name": "赤バケツの背負い手",
-    "subtitle": "バケツと戯れるえだまめちゃん",
-    "tag": "バケツ・SR",
-    "flavor": "赤いバケツを背負うように翼を広げた奇跡の瞬間！遊び心あふれるレアショット。",
+    "name": "もふもふヒナのド正面",
+    "subtitle": "産毛まんまる幼少期えだまめちゃん",
+    "tag": "ヒナ時代・SR",
+    "flavor": "ふわふわの産毛に包まれたまんまる顔でカメラをじっと見つめる至高のヒナ時代！破壊力抜群の可愛さ！",
     "image": "assets/cards/card_039.png",
     "cutout": "assets/cutouts/penguin_039.png",
-    "sourceFile": "DSC05560.JPG"
+    "sourceFile": "upload_chick_05.jpg"
   },
   {
     "id": "040",
@@ -561,7 +561,7 @@ window.PENGUIN_CARDS = [
     "name": "本家・南国レイ水あび",
     "subtitle": "花のレイを纏うえだまめちゃん",
     "tag": "SSR・夏フェス",
-    "flavor": "色鮮やかな南国レイを首に掛けて水あびを楽しむ本家えだまめちゃん！出現率1%の華やかさ！",
+    "flavor": "色鮮やかな南国レイを首に掛けて水あびを楽しむ本家えだまめちゃん！虹枠ならではの華やかさ！",
     "image": "assets/cards/card_047.png",
     "cutout": "assets/cutouts/penguin_047.png",
     "sourceFile": "photo-6.jpg"
@@ -582,25 +582,25 @@ window.PENGUIN_CARDS = [
     "id": "049",
     "displayId": "No.049",
     "rarity": "SSR",
-    "name": "赤バケツ突入事件",
-    "subtitle": "頭からダイブしたえだまめちゃん",
-    "tag": "SSR・珍百景",
-    "flavor": "赤いバケツの中に頭をすっぽり突っ込んでお尻だけ飛び出した伝説のコミカルショット！",
+    "name": "逆立ち！？謎のアクロバット",
+    "subtitle": "頭からゴロンとひっくり返るえだまめちゃん",
+    "tag": "SSR・珍ポーズ伝説",
+    "flavor": "地面に頭をつけて両翼を真っすぐ天へ突き上げる奇跡のアクロバット！二度見どころか三度見必至の伝説SSR！",
     "image": "assets/cards/card_049.png",
     "cutout": "assets/cutouts/penguin_049.png",
-    "sourceFile": "DSC05558.JPG"
+    "sourceFile": "upload_adult_03.jpg"
   },
   {
     "id": "050",
     "displayId": "No.050",
     "rarity": "SSR",
-    "name": "光降臨・神々しきヒナ",
-    "subtitle": "後光が差す幼少期えだまめちゃん",
-    "tag": "SSR・神話",
-    "flavor": "暗闇の中で産毛が光り輝く奇跡のヒナ時代ショット。神々しさと尊さが極まった至宝！",
+    "name": "青バケツ・誇らしげ見上げ",
+    "subtitle": "空を仰ぐバケツえだまめちゃん",
+    "tag": "SSR・バケツ王者",
+    "flavor": "青いバケツにすっぽり収まり、くちばしを誇らしげに天へ掲げる堂々ショット！両翼を縁に乗せた貫禄のSSR！",
     "image": "assets/cards/card_050.png",
     "cutout": "assets/cutouts/penguin_050.png",
-    "sourceFile": "IMG_8205.JPG"
+    "sourceFile": "upload_adult_02.jpg"
   },
   {
     "id": "051",
@@ -846,25 +846,25 @@ window.PENGUIN_CARDS = [
     "id": "071",
     "displayId": "No.071",
     "rarity": "R",
-    "name": "赤バケツと大格闘！",
-    "subtitle": "バケツ遊びに夢中なえだまめちゃん",
-    "tag": "バケツ遊び",
-    "flavor": "赤いバケツを相手に全身でアタック！遊び盛りなやんちゃな一面。",
+    "name": "るんるん正面ステップ",
+    "subtitle": "片足を上げて歩くえだまめちゃん",
+    "tag": "おさんぽモード",
+    "flavor": "両フリッパーでバランスを取りながら片足をひょいっと上げて軽快ウォーク！ご機嫌度MAXの一枚。",
     "image": "assets/cards/card_071.png",
     "cutout": "assets/cutouts/penguin_071.png",
-    "sourceFile": "DSC05561.JPG"
+    "sourceFile": "upload_adult_04.jpg"
   },
   {
     "id": "072",
     "displayId": "No.072",
     "rarity": "R",
-    "name": "赤バケツ運び屋さん",
-    "subtitle": "バケツを背負うえだまめちゃん",
-    "tag": "バケツ遊び",
-    "flavor": "赤いバケツの取っ手を器用に肩に掛けてトコトコ移動中の珍ショット！",
+    "name": "初々しい緑バンドのヒナ",
+    "subtitle": "産毛に緑バンドのえだまめちゃん",
+    "tag": "ヒナ時代",
+    "flavor": "まだふわふわの産毛が残る翼に、トレードマークの緑バンドがキラリ！成長の節目を刻む貴重な一枚。",
     "image": "assets/cards/card_072.png",
     "cutout": "assets/cutouts/penguin_072.png",
-    "sourceFile": "DSC05563.JPG"
+    "sourceFile": "upload_chick_07.jpg"
   },
   {
     "id": "073",
@@ -1074,13 +1074,13 @@ window.PENGUIN_CARDS = [
     "id": "090",
     "displayId": "No.090",
     "rarity": "SR",
-    "name": "ヒナ時代・ちいさな叫び",
-    "subtitle": "もふもふ幼少期のえだまめちゃん",
+    "name": "ふわふわ産毛ケープのヒナ",
+    "subtitle": "換羽途中の幼少期えだまめちゃん",
     "tag": "メモリアル・SR",
-    "flavor": "ふわふわの産毛に包まれたヒナ時代に、小さなピンクのお口を開けて叫ぶ尊い一瞬！",
+    "flavor": "白いお腹の羽根が生え始めたのに、頭から背中だけもふもふの産毛ケープが残る可愛すぎる成長記録！",
     "image": "assets/cards/card_090.png",
     "cutout": "assets/cutouts/penguin_090.png",
-    "sourceFile": "IMG_8209.JPG"
+    "sourceFile": "upload_chick_04.jpg"
   },
   {
     "id": "091",
@@ -1173,7 +1173,7 @@ window.PENGUIN_CARDS = [
     "name": "伝説のバケツ翼全開",
     "subtitle": "青バケツで羽ばたくえだまめちゃん",
     "tag": "SSR・バケツ伝説",
-    "flavor": "青いバケツの中から両翼を大きく広げて決めた究極の決めポーズ！出現率1%の看板ショット！",
+    "flavor": "青いバケツの中から両翼を大きく広げて決めた究極の決めポーズ！虹枠を代表する看板ショット！",
     "image": "assets/cards/card_098.png",
     "cutout": "assets/cutouts/penguin_098.png",
     "sourceFile": "IMG_3454.jpg"

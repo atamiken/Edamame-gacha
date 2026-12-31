@@ -8,8 +8,8 @@
 
   // -------------------- Configuration --------------------
   const RATES = {
-    NORMAL_SLOT: { SSR: 0.01, SR: 0.05, R: 0.94 }, // Slots 1-9
-    TENTH_SLOT:  { SSR: 0.01, SR: 0.99, R: 0.00 }, // Slot 10: SR+ Guaranteed
+    NORMAL_SLOT: { SSR: 0.03, SR: 0.10, R: 0.87 }, // Slots 1-9
+    TENTH_SLOT:  { SSR: 0.05, SR: 0.95, R: 0.00 }, // Slot 10: SR+ Guaranteed (SSR/SECRET chance UP!)
   };
 
   const CARDS = Array.isArray(window.PENGUIN_CARDS) ? window.PENGUIN_CARDS : [];
@@ -762,14 +762,14 @@
       rankComment = `幻のシークレットカードを${secret}枚お迎え！！超レアな奇跡を引き当てました！`;
     } else if (topRainbow >= 1 && total <= 30) {
       rankTitle = '神引きレインボー召喚士';
-      rankComment = `わずか${total}連で1%の虹枠を引き当てる驚異の引き強！！`;
+      rankComment = `わずか${total}連で虹枠を引き当てる驚異の引き強！！`;
     } else if (topRainbow >= 1) {
       rankTitle = '虹を目撃せし飼育員';
-      rankComment = `1%の虹エフェクトSSRを${topRainbow}枚お迎え！素晴らしいガチャ運でした。`;
+      rankComment = `虹エフェクトの最高レアを${topRainbow}枚お迎え！素晴らしいガチャ運でした。`;
     } else if (total >= 100) {
       rankTitle = '不屈のサボテン海辺ダイバー';
       rankComment = `${total}連の熱意に拍手！次こそきっと七色の虹が見えるはず…！`;
-    } else if (sr >= Math.max(2, Math.ceil(total * 0.18))) {
+    } else if (sr >= Math.max(3, Math.ceil(total * 0.25))) {
       rankTitle = '朝陽に愛されし飼育員';
       rankComment = `朝陽のSRカードが絶好調！えだまめちゃんにとても好かれています。`;
     }
@@ -872,12 +872,14 @@
     const rainbowTotal = Math.max(1, POOL_BY_RARITY.RAINBOW.length);
     const secCount = POOL_BY_RARITY.SECRET.length;
     const ssrCount = POOL_BY_RARITY.SSR.length;
-    const secRate = (RATES.NORMAL_SLOT.SSR * (secCount / rainbowTotal) * 100).toFixed(2);
-    const ssrRate = (RATES.NORMAL_SLOT.SSR * (ssrCount / rainbowTotal) * 100).toFixed(2);
+    const secNormalRate = (RATES.NORMAL_SLOT.SSR * (secCount / rainbowTotal) * 100).toFixed(2);
+    const ssrNormalRate = (RATES.NORMAL_SLOT.SSR * (ssrCount / rainbowTotal) * 100).toFixed(2);
+    const secTenthRate = (RATES.TENTH_SLOT.SSR * (secCount / rainbowTotal) * 100).toFixed(2);
+    const ssrTenthRate = (RATES.TENTH_SLOT.SSR * (ssrCount / rainbowTotal) * 100).toFixed(2);
 
     const rows = [
-      { key: 'SECRET', label: 'SECRET（シークレット・虹）', count: secCount, nPct: `${secRate}%`, tPct: `${secRate}%` },
-      { key: 'SSR',    label: 'SSR（虹エフェクト）',        count: ssrCount, nPct: `${ssrRate}%`, tPct: `${ssrRate}%` },
+      { key: 'SECRET', label: 'SECRET（シークレット・虹）', count: secCount, nPct: `${secNormalRate}%`, tPct: `${secTenthRate}%` },
+      { key: 'SSR',    label: 'SSR（虹エフェクト）',        count: ssrCount, nPct: `${ssrNormalRate}%`, tPct: `${ssrTenthRate}%` },
       { key: 'SR',     label: 'SR（朝陽エフェクト）',       count: POOL_BY_RARITY.SR.length, nPct: `${(RATES.NORMAL_SLOT.SR * 100).toFixed(1)}%`, tPct: `${(RATES.TENTH_SLOT.SR * 100).toFixed(1)}%` },
       { key: 'R',      label: 'R（岩とサボテンの浜辺）',    count: POOL_BY_RARITY.R.length,  nPct: `${(RATES.NORMAL_SLOT.R * 100).toFixed(1)}%`,  tPct: `${(RATES.TENTH_SLOT.R * 100).toFixed(1)}%` },
     ];
